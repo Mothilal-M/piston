@@ -1,0 +1,22 @@
+name: Test Piston CLI compile-only responses
+on:
+  push:
+    branches: [ci/verify-piston-cli-compile-response]
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 04fd6ac72766b87904a4efa3e65db24e488fcc47
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: cli
+      - run: node --test test/execute.test.js
+        working-directory: cli
